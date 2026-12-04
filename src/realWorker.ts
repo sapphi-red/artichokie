@@ -203,14 +203,12 @@ function createParentFunctionResponder(parentFunctions: ParentFunctions) {
     }
 
     // if the result is not thenable (async)
-    if (
-      !(
-        typeof syncResult === 'object' &&
-        syncResult !== null &&
-        'then' in syncResult &&
-        typeof syncResult.then === 'function'
-      )
-    ) {
+    if (!(
+      typeof syncResult === 'object' &&
+      syncResult !== null &&
+      'then' in syncResult &&
+      typeof syncResult.then === 'function'
+    )) {
       syncResponse({
         id: args.id,
         result: syncResult,
