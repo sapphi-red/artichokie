@@ -39,10 +39,10 @@
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
-    "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0",
-    "oxlint-tsgolint": "^7.0.2005",
-    "tsdown": "^0.23.5",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "tsdown": "^0.23.8",
     "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
