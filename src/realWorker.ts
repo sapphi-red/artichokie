@@ -278,6 +278,9 @@ function genWorkerCode(
             }
             throw new Error(status)
           }
+          // `Atomics.wait()` returns "ok" on notification regardless of whether
+          // the expected value has changed
+          if (status === 'ok' && Atomics.load(lockState, 0) === 1) continue
           break
         }
       },
@@ -300,17 +303,9 @@ function genWorkerCode(
         lock.lock()
         syncPort.postMessage({ id, name: key, args })
         lock.waitUnlock()
-        // `receive` may return `undefined` even after `waitUnlock()` due to a
-        // race condition where the message hasn't arrived yet.
-        // Retry in a busy loop as a workaround.
-        // https://github.com/sapphi-red/artichokie/issues/59
-        let received: ReturnType<typeof receive>
-        for (let i = 0; i < 10; i++) {
-          received = receive(syncPort)
-          if (received !== undefined) break
-        }
+        const received = receive(syncPort)
         if (received === undefined) {
-          throw new Error('Failed to receive message from sync port after 10 attempts')
+          throw new Error('Failed to receive message from sync port')
         }
         const resArgs = received.message
 
