@@ -303,7 +303,7 @@ function genWorkerCode(
         lock.lock()
         syncPort.postMessage({ id, name: key, args })
         lock.waitUnlock()
-        let received = receive(syncPort)
+        const received = receive(syncPort)
         if (received === undefined) {
           throw new Error('Failed to receive message from sync port')
         }
