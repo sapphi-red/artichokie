@@ -39,15 +39,15 @@
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "tsdown": "^0.23.8",
-    "typescript": "^7.0.2",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
     "vitest": "^4.1.12"
   },
   "engines": {
     "node": "^18.0.0 || >=20.0.0"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.31.0"
 }
